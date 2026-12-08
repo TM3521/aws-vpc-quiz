@@ -20,6 +20,13 @@
       "summary": "サブネットとAZの関係、CIDRブロックの決め方、パブリック/プライベートの違い、予約済みIPアドレスをまとめる。",
       "file": "articles/subnet.html",
       "keywords": ["サブネット"]
+    },
+    {
+      "id": "ip-address",
+      "title": "IPアドレスとは",
+      "summary": "プライベートIPv4、パブリックIPv4、Elastic IPの違いと、停止・開始時にどのアドレスが変わるかをまとめる。",
+      "file": "articles/ip-address.html",
+      "keywords": ["プライベートIPv4アドレス", "パブリックIPv4アドレス", "Elastic IP"]
     }
   ]
 }
