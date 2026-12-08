@@ -131,6 +131,15 @@ body {
   border: 1px solid var(--color-border);
 }
 
+a.btn {
+  text-decoration: none;
+  text-align: center;
+}
+
+.articles-link {
+  margin-top: 10px;
+}
+
 .quiz-header {
   display: flex;
   justify-content: space-between;

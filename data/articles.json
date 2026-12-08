@@ -1,0 +1,10 @@
+{
+  "articles": [
+    {
+      "id": "default-vpc",
+      "title": "デフォルトVPCとは",
+      "summary": "各リージョンに自動で用意されているVPCの仕組みと、削除した場合の注意点をまとめる。",
+      "file": "articles/default-vpc.html"
+    }
+  ]
+}

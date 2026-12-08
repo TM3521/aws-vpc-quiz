@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>読み物 | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <p class="intro">クイズを解いて「知識が足りない」と感じたテーマについて、公式ドキュメントを参考にまとめた読み物ページです。</p>
+    <div id="article-list" class="category-list"></div>
+    <a href="../index.html" class="btn btn-secondary btn-wide">トップページへ戻る</a>
+  </main>
+</div>
+<script>
+  fetch("../data/articles.json")
+    .then((res) => res.json())
+    .then((data) => {
+      const list = document.getElementById("article-list");
+      data.articles.forEach((a) => {
+        const link = document.createElement("a");
+        link.className = "category-card";
+        link.href = a.file.replace(/^articles\//, "");
+        link.innerHTML = `
+          <div class="cat-name">${a.title}</div>
+          <div class="cat-desc">${a.summary}</div>
+        `;
+        list.appendChild(link);
+      });
+    });
+</script>
+</body>
+</html>

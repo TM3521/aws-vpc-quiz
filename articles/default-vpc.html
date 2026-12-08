@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デフォルトVPCとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>デフォルトVPCとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        AWSアカウントでは、各リージョンに「デフォルトVPC」と呼ばれるVPCがあらかじめ1つ用意されている。
+        これは、ユーザーが自分でVPCやサブネット、インターネットゲートウェイなどを作らなくても、
+        すぐにEC2インスタンスを起動してインターネットに接続できるようにするためのものである。
+        公式ドキュメントでも、簡易的なブログやWebサイトのように「とにかくすぐに始めたい」用途に向いているとされている。
+      </p>
+
+      <h2>デフォルトVPCの構成要素</h2>
+      <p>デフォルトVPCは、作成時点で次のようなリソースがあらかじめセットで用意されている。</p>
+      <ul>
+        <li>VPC本体: IPv4 CIDRブロックは <code>172.31.0.0/16</code>(最大65,536個のIPアドレス)</li>
+        <li>サブネット: 各アベイラビリティゾーン(AZ)ごとに1つずつ、<code>/20</code>のデフォルトサブネットが作られる(1サブネットあたり最大4,096個のアドレス、一部はAWS予約分)</li>
+        <li>インターネットゲートウェイ(IGW): 作成済みでVPCにアタッチされている</li>
+        <li>メインルートテーブル: <code>172.31.0.0/16 → local</code>、<code>0.0.0.0/0 → インターネットゲートウェイ</code> という経路があらかじめ設定されている</li>
+        <li>デフォルトセキュリティグループ: 作成済みで関連付けられている</li>
+        <li>デフォルトネットワークACL: 作成済みで関連付けられている</li>
+        <li>デフォルトDHCPオプションセット: 関連付けられている</li>
+      </ul>
+      <p>
+        これらはIAMポリシーで個別のリソース作成(インターネットゲートウェイの作成など)を制限していても、
+        AWS側が自動的に作成するという点に注意。
+      </p>
+
+      <h2>デフォルトサブネットが「パブリック」になる理由</h2>
+      <p>
+        デフォルトVPC内のサブネットが「パブリックサブネット」として扱われるのは、サブネット自体に特別な属性があるからではなく、
+        メインルートテーブルに <code>0.0.0.0/0 → インターネットゲートウェイ</code> という経路が設定されているためである。
+        そのため、このルートを削除すればデフォルトサブネットもプライベートサブネットのように振る舞うようになる(インターネットへ出られなくなる)。
+      </p>
+      <p>
+        また、デフォルトサブネットでは「パブリックIPv4アドレスの自動割り当て」が有効になっている(<code>MapPublicIpOnLaunch: true</code>)。
+        そのため、ここで起動したインスタンスには自動的にパブリックIPv4アドレスとパブリックDNSホスト名が付与される。
+        一方、デフォルトVPC内であっても自分で追加した非デフォルトのサブネットでは、この自動割り当ては有効にならない。
+      </p>
+
+      <h2>デフォルトVPCを削除した場合</h2>
+      <p>
+        デフォルトVPCや、その中のデフォルトサブネットは、他のVPC・サブネットと同じように削除することができる。
+        ただし、一度削除すると元の設定のまま復元することはできず、既存の非デフォルトVPCを後から「デフォルトVPC」として指定することもできない。
+      </p>
+      <p>
+        削除後に改めてデフォルトVPCを作り直したい場合は、次のいずれかの方法を使う。
+      </p>
+      <ul>
+        <li>マネジメントコンソール: 「Your VPCs」画面の「Actions」→「Create Default VPC」</li>
+        <li>AWS CLI: <code>aws ec2 create-default-vpc</code>(パラメータなしで実行する)</li>
+      </ul>
+      <p>
+        ただし、新しく作られるデフォルトVPCはCIDRブロックなど内容を自分で指定することはできず、
+        元のVPCと同じ構成になるとは限らない(サブネットが元とは異なるAZに作られる場合もある)。
+        また、1つのリージョンに2つ目のデフォルトVPCを作ることはできない。
+      </p>
+      <p>
+        デフォルトサブネットだけを個別に削除した場合も復元はできず、作り直す際はコンソールからは作成できないため、
+        AWS CLIの <code>aws ec2 create-default-subnet --availability-zone &lt;AZ名&gt;</code> を使う必要がある。
+        新しく作られるデフォルトサブネットも <code>/20</code> で、CIDRブロックを自分で指定することはできない。
+        また、1つのAZにつきデフォルトサブネットは1つまでしか作成できない。
+      </p>
+
+      <h2>カスタムVPCとの関係</h2>
+      <p>
+        デフォルトVPCは特別な種類のVPCというより、「最初からよく使う構成が組まれた状態で用意されているVPC」という位置づけに近い。
+        公式ドキュメントでも、デフォルトVPCに対して通常のVPCと同様に、サブネットの追加、ルートテーブルの変更、
+        セキュリティグループルールの更新、VPN接続の追加、IPv4 CIDRブロックの追加といったカスタマイズが可能だとされている。
+      </p>
+      <p>
+        実務的な学習ポイントとしては、「パブリックかどうかはサブネットの種類ではなくルートテーブルの設定で決まる」という点と、
+        「デフォルトVPCを安易に削除すると元に戻せない」という点を押さえておくとよい。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html" target="_blank" rel="noopener">Default VPC and default subnets - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc-components.html" target="_blank" rel="noopener">Default VPC components - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/default-subnet.html" target="_blank" rel="noopener">Default subnets - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/work-with-default-vpc.html" target="_blank" rel="noopener">Work with the default VPC - Amazon Virtual Private Cloud</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>
