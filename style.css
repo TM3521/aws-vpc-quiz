@@ -140,6 +140,12 @@ a.btn {
   margin-top: 10px;
 }
 
+.reset-stats-link {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
 .quiz-header {
   display: flex;
   justify-content: space-between;

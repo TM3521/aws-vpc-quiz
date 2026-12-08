@@ -25,6 +25,7 @@
     resultWrongList: document.getElementById("result-wrong-list"),
     btnRetry: document.getElementById("btn-retry"),
     btnTop: document.getElementById("btn-top"),
+    btnResetStats: document.getElementById("btn-reset-stats"),
   };
 
   let categories = [];
@@ -48,6 +49,14 @@
 
   function saveStats(stats) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+  }
+
+  function resetStats() {
+    if (!confirm("すべてのカテゴリの正答状況をリセットします。よろしいですか?")) {
+      return;
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    renderTop();
   }
 
   function getCategoryStats(stats, categoryId) {
@@ -309,6 +318,7 @@
   el.btnQuit.addEventListener("click", backToTop);
   el.btnTop.addEventListener("click", backToTop);
   el.btnRetry.addEventListener("click", retryQuiz);
+  el.btnResetStats.addEventListener("click", resetStats);
 
   async function init() {
     await loadCategories();
