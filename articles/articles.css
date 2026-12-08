@@ -86,3 +86,13 @@
   color: var(--color-primary-dark);
   text-decoration: underline;
 }
+
+.article-section-heading {
+  font-size: 1rem;
+  margin: 20px 0 10px;
+  color: var(--color-text-muted);
+}
+
+.article-section-heading:first-of-type {
+  margin-top: 4px;
+}

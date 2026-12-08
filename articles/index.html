@@ -15,7 +15,13 @@
 
   <main class="view">
     <p class="intro">クイズを解いて「知識が足りない」と感じたテーマについて、公式ドキュメントを参考にまとめた読み物ページです。</p>
-    <div id="article-list" class="category-list"></div>
+
+    <h2 class="article-section-heading">AWSに関する読み物</h2>
+    <div id="article-list-aws" class="category-list"></div>
+
+    <h2 class="article-section-heading">ネットワークの基礎知識(AWS以外)</h2>
+    <div id="article-list-general" class="category-list"></div>
+
     <a href="../index.html" class="btn btn-secondary btn-wide">トップページへ戻る</a>
   </main>
 </div>
@@ -23,7 +29,8 @@
   fetch("../data/articles.json")
     .then((res) => res.json())
     .then((data) => {
-      const list = document.getElementById("article-list");
+      const listAws = document.getElementById("article-list-aws");
+      const listGeneral = document.getElementById("article-list-general");
       data.articles.forEach((a) => {
         const link = document.createElement("a");
         link.className = "category-card";
@@ -32,7 +39,8 @@
           <div class="cat-name">${a.title}</div>
           <div class="cat-desc">${a.summary}</div>
         `;
-        list.appendChild(link);
+        const target = a.category === "general" ? listGeneral : listAws;
+        target.appendChild(link);
       });
     });
 </script>

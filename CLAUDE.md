@@ -36,6 +36,14 @@
    - `keywords`: クイズの解説文中でこの記事にリンクさせたい単語(例: `["EC2"]`)
 5. ローカルで動作確認してから、上記の自動push方針に従ってcommit・push
 
+## 読み物ページの分類(AWS / 一般)
+
+- `data/articles.json`の各記事に`category`フィールドがある(`"aws"`または`"general"`)
+- `"aws"`: AWSサービス固有の内容(VPC、EC2、NATゲートウェイなど)。公式ドキュメント(docs.aws.amazon.com等)を根拠にする
+- `"general"`: AWSに限らないネットワークの基礎知識(IPアドレスそのものの仕組みなど)。Wikipedia、IANA等の一般的な技術情報源を根拠にする
+- `articles/index.html`はこの`category`で「AWSに関する読み物」と「ネットワークの基礎知識(AWS以外)」の2セクションに分けて表示する
+- 新しく記事を追加する際は、内容に応じてどちらのcategoryか判断し、根拠とする情報源の種類もそれに合わせる
+
 ## クイズ解説内の自動リンク機能
 
 - クイズの解説文(および結果画面の「間違えた問題」一覧の解説)の中に、`data/articles.json`の`keywords`に登録された単語が出てきたら、その単語を自動的にその記事ページへのリンクにする(`app.js`の`linkifyExplanation`関数)

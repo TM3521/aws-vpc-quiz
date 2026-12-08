@@ -5,35 +5,48 @@
       "title": "デフォルトVPCとは",
       "summary": "各リージョンに自動で用意されているVPCの仕組みと、削除した場合の注意点をまとめる。",
       "file": "articles/default-vpc.html",
-      "keywords": ["デフォルトVPC"]
+      "keywords": ["デフォルトVPC"],
+      "category": "aws"
     },
     {
       "id": "ec2-overview",
       "title": "EC2とは",
       "summary": "EC2の基本用語、インスタンスのライフサイクル、料金モデル、VPCとの関係をまとめる。",
       "file": "articles/ec2-overview.html",
-      "keywords": ["EC2"]
+      "keywords": ["EC2"],
+      "category": "aws"
     },
     {
       "id": "subnet",
       "title": "サブネットとは",
       "summary": "サブネットとAZの関係、CIDRブロックの決め方、パブリック/プライベートの違い、予約済みIPアドレスをまとめる。",
       "file": "articles/subnet.html",
-      "keywords": ["サブネット"]
+      "keywords": ["サブネット"],
+      "category": "aws"
     },
     {
       "id": "ip-address",
-      "title": "IPアドレスとは",
+      "title": "IPアドレスとは(AWS)",
       "summary": "プライベートIPv4、パブリックIPv4、Elastic IPの違いと、停止・開始時にどのアドレスが変わるかをまとめる。",
       "file": "articles/ip-address.html",
-      "keywords": ["プライベートIPv4アドレス", "パブリックIPv4アドレス", "Elastic IP"]
+      "keywords": ["プライベートIPv4アドレス", "パブリックIPv4アドレス", "Elastic IP"],
+      "category": "aws"
     },
     {
       "id": "nat-gateway",
       "title": "NATゲートウェイとは",
       "summary": "NATゲートウェイの役割、ルートテーブルの設定例、AZごとの配置、NATインスタンスとの違いをまとめる。",
       "file": "articles/nat-gateway.html",
-      "keywords": ["NATゲートウェイ"]
+      "keywords": ["NATゲートウェイ"],
+      "category": "aws"
+    },
+    {
+      "id": "ip-basics",
+      "title": "IPアドレスとは(ネットワークの基礎)",
+      "summary": "AWSに限らない、IPv4の形式、サブネットマスク/CIDRの考え方、プライベート/パブリックIPアドレス、IPv6の概要をまとめる。",
+      "file": "articles/ip-basics.html",
+      "keywords": [],
+      "category": "general"
     }
   ]
 }
