@@ -13,6 +13,13 @@
       "summary": "EC2の基本用語、インスタンスのライフサイクル、料金モデル、VPCとの関係をまとめる。",
       "file": "articles/ec2-overview.html",
       "keywords": ["EC2"]
+    },
+    {
+      "id": "subnet",
+      "title": "サブネットとは",
+      "summary": "サブネットとAZの関係、CIDRブロックの決め方、パブリック/プライベートの違い、予約済みIPアドレスをまとめる。",
+      "file": "articles/subnet.html",
+      "keywords": ["サブネット"]
     }
   ]
 }
