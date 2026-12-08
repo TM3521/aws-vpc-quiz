@@ -83,45 +83,23 @@
     saveStats(stats);
   }
 
-  async function fetchJson(path) {
-    const res = await fetch(path);
-    if (!res.ok) {
-      throw new Error(`Failed to load ${path}: ${res.status}`);
-    }
-    return res.json();
-  }
-
   async function loadCategories() {
-    const data = await fetchJson("data/categories.json");
+    const data = await LinkUtils.fetchJson("data/categories.json");
     categories = data.categories;
-  }
-
-  function escapeRegExp(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
   async function loadArticleKeywords() {
     try {
-      const data = await fetchJson("data/articles.json");
-      const entries = [];
-      data.articles.forEach((article) => {
-        (article.keywords || []).forEach((keyword) => {
-          entries.push({ keyword, file: article.file });
-          articleKeywordMap.set(keyword, article.file);
-        });
-      });
-      entries.sort((a, b) => b.keyword.length - a.keyword.length);
-      if (entries.length > 0) {
-        const pattern = entries.map((e) => escapeRegExp(e.keyword)).join("|");
-        articleKeywordRegex = new RegExp(pattern, "g");
-      }
+      const data = await LinkUtils.fetchJson("data/articles.json");
+      articleKeywordMap = LinkUtils.buildKeywordMap(data.articles);
+      articleKeywordRegex = LinkUtils.buildKeywordRegex(articleKeywordMap);
     } catch (e) {
       articleKeywordRegex = null;
     }
   }
 
   function linkifyExplanation(text) {
-    const escaped = escapeHtml(text);
+    const escaped = LinkUtils.escapeHtml(text);
     if (!articleKeywordRegex) {
       return escaped;
     }
@@ -135,7 +113,7 @@
     if (categoryQuestionCache[category.id]) {
       return categoryQuestionCache[category.id];
     }
-    const data = await fetchJson(category.file);
+    const data = await LinkUtils.fetchJson(category.file);
     const questions = data.questions.map((q) => ({
       ...q,
       _categoryId: category.id,
@@ -180,8 +158,8 @@
       const btn = document.createElement("button");
       btn.className = "category-card";
       btn.innerHTML = `
-        <div class="cat-name">${escapeHtml(cat.name)}</div>
-        <div class="cat-desc">${escapeHtml(cat.description)}</div>
+        <div class="cat-name">${LinkUtils.escapeHtml(cat.name)}</div>
+        <div class="cat-desc">${LinkUtils.escapeHtml(cat.description)}</div>
         <div class="cat-stats">
           <span>正答率: ${accuracy === null ? "―" : accuracy + "%"}</span>
           <span>回答数: ${catStats.answered}問</span>
@@ -200,12 +178,6 @@
 
       el.categoryList.appendChild(card);
     });
-  }
-
-  function escapeHtml(str) {
-    const div = document.createElement("div");
-    div.textContent = str;
-    return div.innerHTML;
   }
 
   async function startCategoryQuiz(category) {
@@ -327,7 +299,7 @@
         const item = document.createElement("div");
         item.className = "result-wrong-item";
         item.innerHTML = `
-          <p class="q-text">${escapeHtml(q.question)}</p>
+          <p class="q-text">${LinkUtils.escapeHtml(q.question)}</p>
           <p class="q-explanation">${linkifyExplanation(q.explanation)}</p>
         `;
         el.resultWrongList.appendChild(item);

@@ -1,44 +1,24 @@
 (() => {
   "use strict";
 
-  function escapeRegExp(str) {
-    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-
-  async function fetchJson(path) {
-    const res = await fetch(path);
-    if (!res.ok) {
-      throw new Error(`Failed to load ${path}: ${res.status}`);
-    }
-    return res.json();
-  }
-
   async function linkifyArticleBody() {
     const body = document.querySelector(".article-body");
     if (!body) return;
 
     let data;
     try {
-      data = await fetchJson("../data/articles.json");
+      data = await LinkUtils.fetchJson("../data/articles.json");
     } catch (e) {
       return;
     }
 
     const currentId = document.body.dataset.articleId;
-    const keywordMap = new Map();
-    data.articles.forEach((article) => {
-      if (article.id === currentId) return;
-      const fileName = article.file.replace(/^articles\//, "");
-      (article.keywords || []).forEach((keyword) => {
-        if (!keywordMap.has(keyword)) {
-          keywordMap.set(keyword, fileName);
-        }
-      });
+    const keywordMap = LinkUtils.buildKeywordMap(data.articles, currentId);
+    keywordMap.forEach((file, keyword) => {
+      keywordMap.set(keyword, file.replace(/^articles\//, ""));
     });
-    if (keywordMap.size === 0) return;
-
-    const keywords = Array.from(keywordMap.keys()).sort((a, b) => b.length - a.length);
-    const regex = new RegExp(keywords.map(escapeRegExp).join("|"), "g");
+    const regex = LinkUtils.buildKeywordRegex(keywordMap);
+    if (!regex) return;
 
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
     const textNodes = [];
