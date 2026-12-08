@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EC2とは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>EC2とは</h1>
+
+      <h2>概要</h2>
+      <p>
+        Amazon EC2(Elastic Compute Cloud)は、オンデマンドでスケーラブルな仮想サーバー(インスタンス)を提供するコンピューティングサービスである。
+        自分でサーバーを購入・設置する代わりに、必要なときに必要な分だけ仮想サーバーを起動し、OSやソフトウェアの設定、ネットワーク・セキュリティの設定、ストレージの管理を行う。
+        需要に応じてインスタンスの台数やスペックを増減できる点が特徴である。
+      </p>
+
+      <h2>基本用語</h2>
+      <ul>
+        <li><strong>インスタンス</strong>: EC2が提供する仮想サーバー本体</li>
+        <li><strong>AMI(Amazon Machine Image)</strong>: インスタンスを起動する際のテンプレート。OSや、あらかじめインストールされたソフトウェアがパッケージ化されている</li>
+        <li><strong>インスタンスタイプ</strong>: インスタンスのハードウェア性能(vCPU・メモリ・ネットワーク・ストレージなどのバランス)を決める区分。例: <code>c7gn.2xlarge</code>はファミリー<code>c7gn</code>・サイズ<code>2xlarge</code>を表す</li>
+        <li><strong>キーペア</strong>: インスタンスに安全にログインするための鍵。公開鍵はAWS側が保持し、秘密鍵は利用者自身が保管する</li>
+        <li><strong>セキュリティグループ</strong>: 許可する通信のプロトコル・ポート・送信元/宛先IP範囲を指定する「仮想ファイアウォール」。EC2インスタンスに関連付けることで、そのインスタンスへのインバウンド・アウトバウンド通信を制御する</li>
+        <li><strong>EBSボリューム</strong>: インスタンスとは独立して永続化されるストレージ</li>
+        <li><strong>インスタンスストア</strong>: 一時的なデータ用のストレージで、インスタンスの停止・休止・終了時に削除される</li>
+      </ul>
+      <p>
+        ネットワーク面では、EC2インスタンスには既定で「プライマリネットワークインターフェイス」が割り当てられており、これをインスタンスからデタッチ(取り外し)することはできない。
+        ネットワークインターフェイスは、起動先として選んだVPCの中の、あるアベイラビリティゾーン(AZ)に属するインスタンスにのみアタッチできる。
+        また、セキュリティグループはこのネットワークインターフェイスの属性の1つとして関連付けられ、そのインスタンスの通信を制御する。
+      </p>
+
+      <h2>インスタンスのライフサイクル(状態)</h2>
+      <p>EC2インスタンスは、主に次のような状態を遷移する。</p>
+      <ul>
+        <li><strong>pending</strong>: 起動中(この間は課金されない)</li>
+        <li><strong>running</strong>: 実行中(課金される)</li>
+        <li><strong>stopping / stopped</strong>: 停止処理中 / 停止済み(停止中は課金されない)</li>
+        <li><strong>shutting-down / terminated</strong>: 終了処理中 / 終了済み(課金されない)</li>
+      </ul>
+      <p>
+        停止(stop)と終了(terminate)の違いを理解しておくことが重要である。停止はEBSをルートボリュームとするインスタンスでのみ可能で、
+        ルートボリュームや追加のEBSボリュームのデータは保持される一方、インスタンスストアのデータは消去される。
+        プライベートIPv4アドレスは保持されるが、パブリックIPv4アドレスはElastic IPを使っていない限り変わる可能性がある。
+      </p>
+      <p>
+        一方、終了(terminate)するとインスタンスストアのデータは消去され、ルートボリュームも既定の設定(DeleteOnTermination)では削除される
+        (他にアタッチしたEBSボリュームは既定では残る)。終了したインスタンスは復元できない。
+        なお、EBSボリュームやElastic IPは、インスタンスの状態に関わらず保持している間は課金対象になる点にも注意する。
+      </p>
+
+      <h2>料金モデル(概要)</h2>
+      <p>
+        EC2にはいくつかの支払い方式があり、用途に応じて使い分ける。
+      </p>
+      <ul>
+        <li><strong>無料利用枠(Free Tier)</strong>: 一定の範囲で無料枠が用意されている</li>
+        <li><strong>オンデマンド</strong>: 秒単位(最低60秒)の従量課金で、長期の契約は不要</li>
+        <li><strong>Savings Plans</strong>: 1年または3年の利用を前提に、時間あたりの利用金額をコミットすることで割引を受ける</li>
+        <li><strong>リザーブドインスタンス</strong>: 1年または3年、特定のインスタンスタイプ・リージョンの利用をコミットして割引を受ける</li>
+        <li><strong>スポットインスタンス</strong>: AWS側の余剰キャパシティを利用し、大幅な割引を受けられる代わりに中断の可能性がある</li>
+        <li><strong>Dedicated Hosts / On-Demand Capacity Reservations</strong>: 物理ホストの専有や、特定容量の予約が必要な場合に利用する</li>
+      </ul>
+
+      <h2>VPCとの関係</h2>
+      <p>
+        EC2インスタンスは、特定のVPC内の、特定のAZに属するサブネットに対してネットワークインターフェイスを介して接続される形で起動される。
+        そのため、以前まとめた「デフォルトVPCとは」の内容とあわせて、「どのVPC・どのサブネット(≒どのAZ)にインスタンスを置くか」は、
+        インターネットからの到達性やセキュリティグループの設計と密接に関わってくる。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html" target="_blank" rel="noopener">What is Amazon EC2? - Amazon EC2 User Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html" target="_blank" rel="noopener">Instance lifecycle - Amazon EC2 User Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html" target="_blank" rel="noopener">Elastic network interfaces - Amazon EC2 User Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html" target="_blank" rel="noopener">Control traffic to your AWS resources using security groups - Amazon VPC</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>
