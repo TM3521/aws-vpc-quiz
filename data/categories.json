@@ -1,0 +1,34 @@
+{
+  "categories": [
+    {
+      "id": "vpc-basics",
+      "name": "VPC基礎",
+      "description": "リージョン・AZ、サブネット、ルートテーブル、インターネットゲートウェイなど",
+      "file": "data/vpc-basics.json"
+    },
+    {
+      "id": "connectivity-vpn",
+      "name": "接続・VPN",
+      "description": "Client VPN、Site-to-Site VPN、Direct Connectの違いなど",
+      "file": "data/connectivity-vpn.json"
+    },
+    {
+      "id": "security",
+      "name": "セキュリティ",
+      "description": "セキュリティグループ vs NACL、IAM基礎など",
+      "file": "data/security.json"
+    },
+    {
+      "id": "overview",
+      "name": "全体概念",
+      "description": "AWS Cloud Practitionerレベルの用語",
+      "file": "data/overview.json"
+    },
+    {
+      "id": "advanced",
+      "name": "発展(任意)",
+      "description": "Transit Gateway、大規模構成など",
+      "file": "data/advanced.json"
+    }
+  ]
+}

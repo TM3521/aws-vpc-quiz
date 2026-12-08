@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS VPCクイズ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>AWS VPCクイズ</h1>
+  </header>
+
+  <main id="view-top" class="view">
+    <p class="intro">カテゴリを選んでクイズに挑戦しましょう。</p>
+    <div id="category-list" class="category-list"></div>
+    <button id="btn-random" class="btn btn-primary btn-wide">ランダム出題(全カテゴリ)</button>
+  </main>
+
+  <main id="view-quiz" class="view hidden">
+    <div class="quiz-header">
+      <span id="quiz-category-name" class="quiz-category-name"></span>
+      <span id="quiz-progress" class="quiz-progress"></span>
+    </div>
+    <div class="quiz-card">
+      <p id="quiz-question" class="quiz-question"></p>
+      <div id="quiz-choices" class="quiz-choices"></div>
+      <div id="quiz-feedback" class="quiz-feedback hidden">
+        <p id="quiz-feedback-result" class="quiz-feedback-result"></p>
+        <p id="quiz-explanation" class="quiz-explanation"></p>
+      </div>
+    </div>
+    <div class="quiz-actions">
+      <button id="btn-quit" class="btn btn-secondary">中断してトップへ</button>
+      <button id="btn-next" class="btn btn-primary hidden">次へ</button>
+    </div>
+  </main>
+
+  <main id="view-result" class="view hidden">
+    <h2>結果</h2>
+    <p id="result-score" class="result-score"></p>
+    <div id="result-wrong-list" class="result-wrong-list"></div>
+    <div class="result-actions">
+      <button id="btn-retry" class="btn btn-primary">もう一度</button>
+      <button id="btn-top" class="btn btn-secondary">トップページへ</button>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
