@@ -239,6 +239,11 @@ a.btn {
   color: var(--color-text);
 }
 
+.explanation-link {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
 .quiz-actions {
   display: flex;
   justify-content: space-between;

@@ -4,13 +4,15 @@
       "id": "default-vpc",
       "title": "デフォルトVPCとは",
       "summary": "各リージョンに自動で用意されているVPCの仕組みと、削除した場合の注意点をまとめる。",
-      "file": "articles/default-vpc.html"
+      "file": "articles/default-vpc.html",
+      "keywords": ["デフォルトVPC"]
     },
     {
       "id": "ec2-overview",
       "title": "EC2とは",
       "summary": "EC2の基本用語、インスタンスのライフサイクル、料金モデル、VPCとの関係をまとめる。",
-      "file": "articles/ec2-overview.html"
+      "file": "articles/ec2-overview.html",
+      "keywords": ["EC2"]
     }
   ]
 }

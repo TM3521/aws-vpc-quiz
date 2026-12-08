@@ -30,6 +30,8 @@
 
   let categories = [];
   let categoryQuestionCache = {};
+  let articleKeywordRegex = null;
+  let articleKeywordMap = new Map();
 
   let quizState = null;
 
@@ -92,6 +94,41 @@
   async function loadCategories() {
     const data = await fetchJson("data/categories.json");
     categories = data.categories;
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  async function loadArticleKeywords() {
+    try {
+      const data = await fetchJson("data/articles.json");
+      const entries = [];
+      data.articles.forEach((article) => {
+        (article.keywords || []).forEach((keyword) => {
+          entries.push({ keyword, file: article.file });
+          articleKeywordMap.set(keyword, article.file);
+        });
+      });
+      entries.sort((a, b) => b.keyword.length - a.keyword.length);
+      if (entries.length > 0) {
+        const pattern = entries.map((e) => escapeRegExp(e.keyword)).join("|");
+        articleKeywordRegex = new RegExp(pattern, "g");
+      }
+    } catch (e) {
+      articleKeywordRegex = null;
+    }
+  }
+
+  function linkifyExplanation(text) {
+    const escaped = escapeHtml(text);
+    if (!articleKeywordRegex) {
+      return escaped;
+    }
+    return escaped.replace(articleKeywordRegex, (match) => {
+      const file = articleKeywordMap.get(match);
+      return `<a href="${file}" target="_blank" rel="noopener" class="explanation-link">${match}</a>`;
+    });
   }
 
   async function loadCategoryQuestions(category) {
@@ -253,7 +290,7 @@
     el.quizFeedbackResult.textContent = isCorrect ? "正解!" : "不正解";
     el.quizFeedbackResult.className =
       "quiz-feedback-result " + (isCorrect ? "correct" : "wrong");
-    el.quizExplanation.textContent = q.explanation;
+    el.quizExplanation.innerHTML = linkifyExplanation(q.explanation);
     el.quizFeedback.classList.remove("hidden");
 
     const isLast = index === questions.length - 1;
@@ -291,7 +328,7 @@
         item.className = "result-wrong-item";
         item.innerHTML = `
           <p class="q-text">${escapeHtml(q.question)}</p>
-          <p class="q-explanation">${escapeHtml(q.explanation)}</p>
+          <p class="q-explanation">${linkifyExplanation(q.explanation)}</p>
         `;
         el.resultWrongList.appendChild(item);
       });
@@ -322,6 +359,7 @@
 
   async function init() {
     await loadCategories();
+    await loadArticleKeywords();
     renderTop();
     showView("top");
   }
