@@ -81,3 +81,8 @@
   text-decoration: none;
   font-size: 0.9rem;
 }
+
+.article-crosslink {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
