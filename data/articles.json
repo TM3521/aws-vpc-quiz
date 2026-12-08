@@ -27,6 +27,13 @@
       "summary": "プライベートIPv4、パブリックIPv4、Elastic IPの違いと、停止・開始時にどのアドレスが変わるかをまとめる。",
       "file": "articles/ip-address.html",
       "keywords": ["プライベートIPv4アドレス", "パブリックIPv4アドレス", "Elastic IP"]
+    },
+    {
+      "id": "nat-gateway",
+      "title": "NATゲートウェイとは",
+      "summary": "NATゲートウェイの役割、ルートテーブルの設定例、AZごとの配置、NATインスタンスとの違いをまとめる。",
+      "file": "articles/nat-gateway.html",
+      "keywords": ["NATゲートウェイ"]
     }
   ]
 }

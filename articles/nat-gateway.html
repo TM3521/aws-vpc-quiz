@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NATゲートウェイとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>NATゲートウェイとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        NATゲートウェイは、NAT(Network Address Translation)の仕組みをマネージドサービスとして提供するもので、
+        プライベートサブネット内のインスタンスが、外部のネットワーク(インターネットなど)へ自分から通信を開始できるようにしつつ、
+        外部側からそのインスタンスへ通信を開始することはできないようにするために使う。
+        通信の送信元アドレスをNATゲートウェイのアドレスに変換し、戻ってきた応答を元のインスタンスへ正しく振り分ける役割を持つ。
+      </p>
+
+      <h2>パブリックNATゲートウェイとプライベートNATゲートウェイ</h2>
+      <p>
+        NATゲートウェイには2種類あり、既定で使われるのは「パブリックNATゲートウェイ」である。
+      </p>
+      <ul>
+        <li>
+          <strong>パブリックNATゲートウェイ</strong>: パブリックサブネットに作成し、作成時にElastic IPアドレスを関連付ける必要がある。
+          インターネットゲートウェイ経由でインターネットへアクセスでき、Transit GatewayやVirtual Private Gateway経由で他のVPCやオンプレミス環境にもアクセスできる。
+        </li>
+        <li>
+          <strong>プライベートNATゲートウェイ</strong>: Elastic IPを持たず、Transit GatewayやVirtual Private Gateway経由で他のVPCやオンプレミス環境への通信に使う
+          (インターネットゲートウェイへは経路をつなげても通信が破棄される)。
+        </li>
+      </ul>
+
+      <h2>配置とルーティング</h2>
+      <p>
+        NATゲートウェイ(パブリック)は、プライベートサブネットそのものではなく、インターネットゲートウェイへの経路を持つパブリックサブネットに作成する。
+        設定は、プライベートサブネット側とNATゲートウェイが置かれたパブリックサブネット側、両方のルートテーブルに関係する。
+      </p>
+      <ul>
+        <li>NATゲートウェイが置かれたパブリックサブネットのルートテーブル: <code>0.0.0.0/0 → インターネットゲートウェイ</code></li>
+        <li>通信元となるプライベートサブネットのルートテーブル: <code>0.0.0.0/0 → NATゲートウェイ</code></li>
+      </ul>
+      <p>
+        NATゲートウェイは特定の1つのサブネット(=1つのAZ)に作成される。公式ドキュメントの構成例でも、
+        あるAZのプライベートサブネットから、別のAZにあるNATゲートウェイへルートを向けることは可能だとされている。
+        ただし、それぞれのAZに実際にリソース(インスタンスなど)があってインターネットアクセスが必要な場合は、
+        AZごとにNATゲートウェイを1つずつ作成する構成の方が、1つのAZの障害が他のAZに影響しない「ゾーンに依存しない構成」になるとされている。
+      </p>
+
+      <h2>NATインスタンスとの違い</h2>
+      <p>
+        以前はEC2インスタンス上に自分でNAT機能を構築する「NATインスタンス」という方法もあったが、
+        公式ドキュメントでは、可用性・帯域幅が高く、管理の手間が少ないという理由からNATゲートウェイの利用が推奨されている。
+      </p>
+      <ul>
+        <li><strong>可用性</strong>: NATゲートウェイは各AZ内で冗長化されたマネージドサービス。NATインスタンスは自分でスクリプトを書いてフェイルオーバーを管理する必要がある</li>
+        <li><strong>帯域幅</strong>: NATゲートウェイは最大100Gbpsまでスケール。NATインスタンスはインスタンスタイプの帯域幅に依存する</li>
+        <li><strong>メンテナンス</strong>: NATゲートウェイはAWSが管理し、利用者側でのメンテナンスは不要。NATインスタンスはOSパッチ適用などを自分で行う</li>
+        <li><strong>セキュリティグループ</strong>: NATゲートウェイにはセキュリティグループを関連付けられない(セキュリティグループは背後のリソース側に設定する)。NATインスタンスにはセキュリティグループを関連付けられる</li>
+        <li><strong>踏み台サーバーとしての利用</strong>: NATゲートウェイは踏み台サーバーとしては使えない。NATインスタンスは踏み台サーバーとしても使える</li>
+      </ul>
+
+      <h2>接続数とIPアドレスの上限</h2>
+      <p>
+        1つのIPv4アドレスにつき、宛先(宛先IP・宛先ポート・プロトコルの組)ごとに最大55,000件の同時接続を扱える。
+        NATゲートウェイには最大8個のIPv4アドレス(プライマリ1つ+セカンダリ最大7つ)を設定でき、
+        <code>ErrorPortAllocation</code>や<code>PacketsDropCount</code>といったCloudWatchメトリクスで接続不足の兆候が見られる場合に、
+        セカンダリアドレスを追加することが案内されている。
+      </p>
+
+      <h2>料金・IPv6について</h2>
+      <p>
+        NATゲートウェイは、稼働時間に対する時間課金に加えて、処理したデータ量に応じた課金が発生する
+        (NATインスタンスの場合はインスタンスタイプ・サイズに応じた課金のみ)。
+      </p>
+      <p>
+        IPv6トラフィックについては、NATゲートウェイ自体でもIPv4・IPv6どちらにも対応できる(IPv6はDNS64/NAT64という仕組みを使う)。
+        IPv6専用でアウトバウンドのみを許可したい場合の選択肢としては、「Egress-Only Internet Gateway」も用意されている。
+      </p>
+
+      <h2>まとめ</h2>
+      <p>
+        NATゲートウェイのポイントは、「プライベートサブネットのインスタンスから外向きの通信だけを許可する」「NATゲートウェイ自体はパブリックサブネットに置く」
+        「1つのAZに属するため、複数AZで使うならAZごとに用意するのが望ましい」という3点である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html" target="_blank" rel="noopener">NAT gateways - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html" target="_blank" rel="noopener">Work with NAT gateways - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.html" target="_blank" rel="noopener">NAT gateway routing scenarios - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html" target="_blank" rel="noopener">Compare NAT gateways and NAT instances - Amazon Virtual Private Cloud</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+</body>
+</html>
