@@ -41,6 +41,14 @@
       "category": "aws"
     },
     {
+      "id": "vpc-peering",
+      "title": "VPCピアリングとは",
+      "summary": "2つのVPCを直接つなぐ仕組みと、推移性がない点・CIDR重複不可・ルートテーブル設定をまとめる。",
+      "file": "articles/vpc-peering.html",
+      "keywords": ["VPCピアリング"],
+      "category": "aws"
+    },
+    {
       "id": "ip-basics",
       "title": "IPアドレスとは(ネットワークの基礎)",
       "summary": "AWSに限らない、IPv4の形式、サブネットマスク/CIDRの考え方、プライベート/パブリックIPアドレス、IPv6の概要をまとめる。",

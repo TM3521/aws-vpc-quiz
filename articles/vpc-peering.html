@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPCピアリングとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="vpc-peering">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>VPCピアリングとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        VPCピアリングは、2つのVPCの間をつなぎ、互いにプライベートIPアドレス(内部用のアドレス)だけで直接通信できるようにする仕組み。
+        つながった2つのVPCは、あたかも同じネットワークの中にいるかのように通信できる。
+        自分が持つ複数のVPC同士だけでなく、他のAWSアカウントが持つVPCとの間でもピアリングでき、リージョンをまたいで(異なるリージョンのVPC同士で)ピアリングすることも可能。
+      </p>
+      <p>
+        ゲートウェイやVPN接続のような特別な機器を使うわけではなく、AWS側の既存のネットワーク基盤をそのまま使う。
+        そのため、通信経路上に単一障害点(そこが壊れると通信全体が止まってしまうポイント)ができにくく、帯域幅のボトルネックにもなりにくいとされている。
+      </p>
+
+      <h2>設定の流れ(ルートテーブル)</h2>
+      <p>
+        VPCピアリング接続自体を作成しただけでは、まだ通信はできない。接続を作った後、つながる両方のVPCで、
+        それぞれのルートテーブルに「相手のVPCのCIDR(IPアドレス範囲)宛ての通信は、このピアリング接続へ送る」という経路を自分で追加する必要がある。
+        どちらか片方のVPCにしか経路を設定していない場合、その方向の通信は通らない(双方向で通信したいなら両方に設定が必要)。
+        また、ピアリング先のリソースと通信させたい場合は、セキュリティグループ側でもそのCIDRやセキュリティグループを許可しておく必要がある。
+      </p>
+
+      <h2>推移的な(他を経由する)通信はできない</h2>
+      <p>
+        VPCピアリングで特に誤解されやすいのが、「推移性がない」という制約。
+        たとえばVPC AとVPC Bがピアリングされていて、VPC BとVPC Cもピアリングされていたとしても、
+        VPC Aの中のリソースが、VPC Bを経由してVPC Cと通信することはできない。
+        VPC Aのリソースと通信したい相手がVPC Cなら、VPC AとVPC Cの間で改めて別のピアリング接続を作る必要がある。
+      </p>
+
+      <h2>CIDRが重複しているVPC同士はピアリングできない</h2>
+      <p>
+        ピアリングを組む2つのVPCで、IPv4またはIPv6のCIDRブロックが一致・重複している場合、そもそもピアリング接続を作成できない。
+        CIDRの一部だけが重複している場合も同様にブロックされる。VPCを設計する段階で、将来ピアリングする可能性があるVPC同士のCIDRが
+        重ならないように決めておくことが大切になる。
+      </p>
+
+      <h2>1つの接続はあくまで「VPC 2つ」の関係</h2>
+      <p>
+        1つのVPCピアリング接続は、常に「2つのVPCの間」の1対1の関係であり、3つ以上のVPCを1つの接続にまとめることはできない。
+        3つ以上のVPCを相互に通信させたい場合は、VPCの組み合わせの数だけ個別にピアリング接続を作る必要がある
+        (VPCの数が増えるほど、必要な接続の数が急激に増えていく点には注意がいる)。
+        なお、同じ2つのVPCの間に、同時に複数のピアリング接続を重ねて作ることもできない。
+      </p>
+
+      <h2>料金</h2>
+      <p>
+        ピアリング接続自体の作成は無料。同じアベイラビリティーゾーン内でのデータ転送であれば、
+        異なるAWSアカウント間であっても無料で通信できる。一方、アベイラビリティーゾーンをまたぐ場合や、
+        リージョンをまたぐ場合のデータ転送には料金がかかる。
+      </p>
+
+      <h2>まとめ</h2>
+      <p>
+        VPCピアリングのポイントは、「プライベートIPだけで2つのVPCを直接つなげる」「推移性がない(他のVPCを経由できない)」
+        「CIDRが重複しているVPC同士は組めない」「接続ごとに両方のルートテーブルへ経路を追加する必要がある」の4点である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html" target="_blank" rel="noopener">What is VPC peering? - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" target="_blank" rel="noopener">VPC peering basics - Amazon Virtual Private Cloud</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>
