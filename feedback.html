@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご意見・改修要望 | AWS VPCクイズ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .feedback-intro {
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+  }
+  .feedback-form-wrap {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .feedback-form-wrap iframe {
+    display: block;
+    width: 100%;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>ご意見・改修要望</h1>
+  </header>
+
+  <main class="view">
+    <p class="feedback-intro">このサイトについて、ご意見・不具合報告・改修要望などがあれば下記フォームからお知らせください。</p>
+
+    <div class="feedback-form-wrap">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd0Ctxl04ss-IPx7v9OnMjVl-g2XckNhtMPGy_EigkoFAtEQA/viewform?embedded=true" height="900" loading="lazy">読み込んでいます…</iframe>
+    </div>
+
+    <a href="index.html" class="btn btn-secondary btn-wide">トップページへ戻る</a>
+  </main>
+</div>
+</body>
+</html>

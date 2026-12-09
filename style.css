@@ -146,6 +146,15 @@ a.btn {
   color: var(--color-text-muted);
 }
 
+.feedback-link {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
 .quiz-header {
   display: flex;
   justify-content: space-between;
