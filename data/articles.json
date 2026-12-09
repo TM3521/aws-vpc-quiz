@@ -13,7 +13,7 @@
       "title": "EC2とは",
       "summary": "EC2の基本用語、インスタンスのライフサイクル、料金モデル、VPCとの関係をまとめる。",
       "file": "articles/ec2-overview.html",
-      "keywords": ["EC2"],
+      "keywords": ["インスタンス", "EC2"],
       "category": "aws"
     },
     {
