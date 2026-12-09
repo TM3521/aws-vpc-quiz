@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更新履歴 | AWS VPCクイズ</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="releases.css">
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>更新履歴</h1>
+  </header>
+
+  <main class="view">
+    <p class="intro">このサイトの更新内容を新しい順にまとめています。</p>
+
+    <div id="release-list"></div>
+
+    <a href="index.html" class="btn btn-secondary btn-wide">トップページへ戻る</a>
+  </main>
+</div>
+<script>
+  fetch("data/releases.json")
+    .then((res) => res.json())
+    .then((data) => {
+      const list = document.getElementById("release-list");
+      data.releases.forEach((release) => {
+        const item = document.createElement("div");
+        item.className = "release-item";
+        const itemsHtml = release.items.map((text) => `<li>${text}</li>`).join("");
+        item.innerHTML = `<p class="release-date">${release.date}</p><ul>${itemsHtml}</ul>`;
+        list.appendChild(item);
+      });
+    });
+</script>
+</body>
+</html>

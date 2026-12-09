@@ -1,0 +1,25 @@
+.release-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.release-date {
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.release-item ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.release-item li {
+  margin-bottom: 6px;
+}
+
+.release-item li:last-child {
+  margin-bottom: 0;
+}
