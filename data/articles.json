@@ -53,7 +53,7 @@
       "title": "IPアドレスとは(ネットワークの基礎)",
       "summary": "AWSに限らない、IPv4の形式、サブネットマスク/CIDRの考え方、プライベート/パブリックIPアドレス、IPv6の概要をまとめる。",
       "file": "articles/ip-basics.html",
-      "keywords": [],
+      "keywords": ["CIDRブロック"],
       "category": "general"
     }
   ]
