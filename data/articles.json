@@ -41,6 +41,14 @@
       "category": "aws"
     },
     {
+      "id": "route-table",
+      "title": "ルートテーブルとは",
+      "summary": "ルート(宛先・ターゲット)の構成、ローカルルート、最長一致、メイン/カスタムルートテーブルの違いをまとめる。",
+      "file": "articles/route-table.html",
+      "keywords": ["ルートテーブル"],
+      "category": "aws"
+    },
+    {
       "id": "vpc-peering",
       "title": "VPCピアリングとは",
       "summary": "2つのVPCを直接つなぐ仕組みと、推移性がない点・CIDR重複不可・ルートテーブル設定をまとめる。",

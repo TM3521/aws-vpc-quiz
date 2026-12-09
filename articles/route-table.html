@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ルートテーブルとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="route-table">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>ルートテーブルとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        ルートテーブルは、VPC内の通信をどこへ送るかを決める「交通整理役」。
+        VPCの中にあるサブネットは、必ずどれか1つのルートテーブルと関連付けられており、
+        そのサブネットから出ていく通信は、関連付けられたルートテーブルの内容に従って転送先が決まる。
+        VPCを作成すると、自動的に「メインルートテーブル」が1つ作られ、必要に応じて「カスタムルートテーブル」を追加で作成できる。
+      </p>
+
+      <h2>ルート(経路)の構成</h2>
+      <p>
+        ルートテーブルの中の1つ1つの経路は、「宛先(Destination)」と「ターゲット(Target)」の組で表される。
+        宛先はCIDRブロック(またはプレフィックスリスト)で指定し、ターゲットにはインターネットゲートウェイ・NATゲートウェイ・
+        VPCピアリング接続・Virtual Private Gatewayなどを指定する。例えばインターネットへの通信を許可する経路は次のようになる。
+      </p>
+      <ul>
+        <li><code>0.0.0.0/0 → igw-xxxxxxxx</code>(すべてのIPv4宛ての通信をインターネットゲートウェイへ)</li>
+      </ul>
+      <p>
+        IPv4とIPv6は別々に扱われるため、<code>0.0.0.0/0</code>の経路を設定してもIPv6の通信には適用されない。
+        IPv6をすべて対象にするには、別途<code>::/0</code>の経路を追加する必要がある。
+      </p>
+
+      <h2>ローカルルート</h2>
+      <p>
+        すべてのルートテーブルには、作成時から自動的に「ローカルルート」という経路が入っており、これは削除できない。
+        ローカルルートは、そのVPC自身のCIDRブロック宛ての通信を指し、VPC内のリソース同士が通信できるのはこの経路のおかげ。
+        VPCに複数のIPv4 CIDRブロックがある場合や、IPv6 CIDRブロックを関連付けている場合は、それぞれについてローカルルートが用意される。
+      </p>
+
+      <h2>最長一致(Longest Prefix Match)</h2>
+      <p>
+        1つのルートテーブルに、宛先の範囲が重なる複数の経路が存在する場合、AWSは「最も範囲が狭い(最も条件が細かい)経路」を優先して使う。
+        これを最長一致(longest prefix match)と呼ぶ。
+        例えば<code>0.0.0.0/0</code>宛ての経路とVPC内のローカルルートが両方存在する場合、VPC内への通信はより範囲の狭いローカルルートが優先されるため、
+        意図せずすべての通信が外部へ流れてしまうことはない。
+      </p>
+
+      <h2>メインルートテーブルとカスタムルートテーブル</h2>
+      <p>
+        各サブネットは、明示的に特定のルートテーブルと関連付けられていない限り、暗黙的に「メインルートテーブル」が使われる。
+        1つのサブネットを同時に関連付けられるルートテーブルは1つだけだが、1つのルートテーブルを複数のサブネットに関連付けることはできる。
+      </p>
+      <ul>
+        <li>
+          <strong>メインルートテーブル</strong>: VPC作成時に自動的に作られる。削除はできないが、経路の追加・変更・削除は可能。
+          デフォルト(非デフォルトVPC)の状態ではローカルルートのみを持つ。
+        </li>
+        <li>
+          <strong>カスタムルートテーブル</strong>: 必要に応じて追加で作成するルートテーブル。関連付けられているサブネットが1つもない場合のみ削除できる。
+          サブネットごとに通信経路を明示的に管理したい場合(例: パブリックサブネットとプライベートサブネットで経路を分けたい場合)に使う。
+        </li>
+      </ul>
+      <p>
+        サブネットを作成する際、意図的にカスタムルートテーブルと関連付けることで、「メインルートテーブルはデフォルトのまま変更せず、
+        新しいサブネットごとに明示的にルートテーブルを割り当てる」という運用にすることもできる。この方が、各サブネットの経路を見落としにくい。
+      </p>
+
+      <h2>まとめ</h2>
+      <p>
+        ルートテーブルのポイントは、「サブネットは必ず1つのルートテーブルに関連付けられる」「経路は宛先とターゲットの組で、ローカルルートは削除できない」
+        「複数の経路が重なる場合は最も範囲の狭い経路が優先される(最長一致)」「メインルートテーブルは自動作成され、必要に応じてカスタムルートテーブルを追加できる」の4点である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html" target="_blank" rel="noopener">Configure route tables - Amazon Virtual Private Cloud</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html" target="_blank" rel="noopener">Subnet route tables - Amazon Virtual Private Cloud</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>
