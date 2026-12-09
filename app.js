@@ -141,6 +141,14 @@
     return arr;
   }
 
+  function shuffleChoices(q) {
+    const order = shuffle(q.choices.map((_, i) => i));
+    return {
+      choices: order.map((i) => q.choices[i]),
+      answerIndex: order.indexOf(q.answerIndex),
+    };
+  }
+
   function renderTop() {
     const stats = loadStats();
     el.categoryList.innerHTML = "";
@@ -222,8 +230,11 @@
     el.quizFeedback.classList.add("hidden");
     el.btnNext.classList.add("hidden");
 
+    const display = shuffleChoices(q);
+    quizState.displayAnswerIndex = display.answerIndex;
+
     el.quizChoices.innerHTML = "";
-    q.choices.forEach((choice, i) => {
+    display.choices.forEach((choice, i) => {
       const btn = document.createElement("button");
       btn.className = "choice-btn";
       btn.textContent = choice;
@@ -233,20 +244,20 @@
   }
 
   function selectChoice(choiceIndex) {
-    const { questions, index } = quizState;
+    const { questions, index, displayAnswerIndex } = quizState;
     const q = questions[index];
-    const isCorrect = choiceIndex === q.answerIndex;
+    const isCorrect = choiceIndex === displayAnswerIndex;
 
     const buttons = el.quizChoices.querySelectorAll(".choice-btn");
     buttons.forEach((btn, i) => {
       btn.disabled = true;
-      if (i === q.answerIndex) {
+      if (i === displayAnswerIndex) {
         btn.classList.add("reveal-correct");
       }
-      if (i === choiceIndex && i !== q.answerIndex) {
+      if (i === choiceIndex && i !== displayAnswerIndex) {
         btn.classList.add("selected-wrong");
       }
-      if (i === choiceIndex && i === q.answerIndex) {
+      if (i === choiceIndex && i === displayAnswerIndex) {
         btn.classList.add("selected-correct");
       }
     });
