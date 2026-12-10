@@ -1,0 +1,125 @@
+{
+  "category": "workspaces",
+  "questions": [
+    {
+      "id": "ws-001",
+      "question": "Amazon WorkSpacesの説明として正しいものはどれか",
+      "choices": [
+        "オンプレミスのデータセンターをAWSに専用線接続するサービス",
+        "クラウド上に仮想デスクトップ(WorkSpace)を用意できるマネージドサービス",
+        "VPC同士を直接つなぐためのサービス",
+        "EC2インスタンスのバックアップを自動で取得するサービス"
+      ],
+      "answerIndex": 1,
+      "explanation": "Amazon WorkSpacesは、ハードウェアを自分で調達・配備しなくても、Webブラウザや専用クライアントから利用できる仮想デスクトップ(WorkSpace)をクラウド上に用意できるマネージドサービスである。"
+    },
+    {
+      "id": "ws-002",
+      "question": "WorkSpaces PersonalとWorkSpaces Poolsの違いとして正しいものはどれか",
+      "choices": [
+        "Personalは非永続的、Poolsは永続的なデスクトップである",
+        "Personalは1人の利用者に割り当てられる永続的なデスクトップ、Poolsは使い捨てのインフラ上で複数の利用者が共有・再利用する非永続的なデスクトップである",
+        "両者に機能的な違いはなく、名称のみが異なる",
+        "Poolsは常にオンプレミスのActive Directoryが必須で、Personalは不要である"
+      ],
+      "answerIndex": 1,
+      "explanation": "WorkSpaces Personalは1人の利用者が使い続け、設定やデータが保持される永続的なデスクトップ。WorkSpaces Poolsは非永続的なインフラ上で動作し、複数の利用者がデスクトップをプールして共有・再利用する形態である。"
+    },
+    {
+      "id": "ws-003",
+      "question": "WorkSpaces用のディレクトリを作成する際、VPCのサブネットについて必要な条件はどれか",
+      "choices": [
+        "1つのサブネットだけで構成できる",
+        "異なる2つのアベイラビリティーゾーン(AZ)にある2つのサブネットが必要",
+        "同じAZ内に3つ以上のサブネットが必要",
+        "サブネットは不要で、VPCのCIDRブロックのみ指定すればよい"
+      ],
+      "answerIndex": 1,
+      "explanation": "WorkSpaces用のディレクトリは、異なる2つのアベイラビリティーゾーン(AZ)にある2つのサブネットに関連付ける必要があり、1つのサブネットだけでは構成できない。"
+    },
+    {
+      "id": "ws-004",
+      "question": "WorkSpaceをプライベートサブネットに配置した場合、インターネットへの通信をどう確保するか",
+      "choices": [
+        "WorkSpaceに直接パブリックIPを割り当てる",
+        "パブリックサブネットに配置したNATゲートウェイ経由で通信する",
+        "インターネットとの通信はそもそも一切できない構成になる",
+        "VPCピアリングを使ってインターネットに接続する"
+      ],
+      "answerIndex": 1,
+      "explanation": "プライベートサブネットに配置したWorkSpaceは、パブリックサブネットに配置したNATゲートウェイ経由でインターネットと通信する。WorkSpace自体にはパブリックIPは付かない。"
+    },
+    {
+      "id": "ws-005",
+      "question": "WorkSpaceをパブリックサブネットに配置する構成で、インターネットとの通信を可能にするために行うことはどれか",
+      "choices": [
+        "セキュリティグループをすべて削除する",
+        "ディレクトリの設定でElastic IPアドレスを自動または手動でWorkSpaceに割り当てる",
+        "ルートテーブルのローカルルートを削除する",
+        "VPCのCIDRブロックを/16に変更する"
+      ],
+      "answerIndex": 1,
+      "explanation": "パブリックサブネットに配置する場合は、ディレクトリの設定でElastic IPアドレスを自動または手動で割り当てることで、WorkSpaceが直接インターネットと通信できるようにする。"
+    },
+    {
+      "id": "ws-006",
+      "question": "WorkSpacesで利用者端末と仮想デスクトップ間の画面転送に使われるプロトコルの組み合わせとして正しいものはどれか",
+      "choices": [
+        "HTTPとFTP",
+        "PCoIPとDCV",
+        "IPsecとGRE",
+        "BGPとOSPF"
+      ],
+      "answerIndex": 1,
+      "explanation": "WorkSpacesでは、利用者端末と仮想デスクトップの間の画面転送に、PCoIPまたはDCVのいずれかのプロトコルを使う。1つのディレクトリ内でPCoIPとDCVのWorkSpacesを混在させることもできる。"
+    },
+    {
+      "id": "ws-007",
+      "question": "スマートカード認証やWebカメラの利用、GPUバンドルが必要な場合に推奨されるプロトコルはどれか",
+      "choices": [
+        "PCoIP",
+        "DCV",
+        "RDP",
+        "SSH"
+      ],
+      "answerIndex": 1,
+      "explanation": "DCVは、スマートカード認証・Webカメラの利用・GPUバンドル・ネステッド仮想化が必要な場合に推奨されるプロトコルである。"
+    },
+    {
+      "id": "ws-008",
+      "question": "iPadやAndroidクライアント、Teradici製のゼロクライアント端末での利用に推奨されるプロトコルはどれか",
+      "choices": [
+        "DCV",
+        "PCoIP",
+        "VNC",
+        "MQTT"
+      ],
+      "answerIndex": 1,
+      "explanation": "PCoIPは、iPad、Androidクライアント、Linuxクライアント、Teradici製のゼロクライアント端末での利用に推奨されるプロトコルである。"
+    },
+    {
+      "id": "ws-009",
+      "question": "WorkSpacesの利用者を管理するために必要なものはどれか",
+      "choices": [
+        "S3バケット",
+        "ディレクトリサービス(AWSマネージドのActive Directory、またはオンプレミスのActive Directoryとの接続)",
+        "CloudFrontディストリビューション",
+        "Lambda関数"
+      ],
+      "answerIndex": 1,
+      "explanation": "WorkSpacesの利用者を管理するには、ディレクトリサービスが必要。AWS側で新規にマネージドなActive Directoryを作成する方法と、既存のオンプレミスのActive Directoryと接続する方法がある。"
+    },
+    {
+      "id": "ws-010",
+      "question": "WorkSpacesの課金方式として選択できるものはどれか",
+      "choices": [
+        "月額または時間単位のいずれか",
+        "必ず年単位の一括払いのみ",
+        "完全無料で利用できる",
+        "データ転送量のみに課金され、起動時間には課金されない"
+      ],
+      "answerIndex": 0,
+      "explanation": "WorkSpacesの課金は、月額(常時起動を想定したプラン)または時間単位のいずれかを使用頻度や利用パターンに応じて選択できる。"
+    }
+  ]
+}

@@ -57,6 +57,14 @@
       "category": "aws"
     },
     {
+      "id": "workspaces",
+      "title": "Amazon WorkSpacesとは",
+      "summary": "WorkSpaces Personal/Pools、VPC・サブネット構成、PCoIP/DCVプロトコル、ディレクトリサービスをまとめる。",
+      "file": "articles/workspaces.html",
+      "keywords": ["WorkSpaces"],
+      "category": "aws"
+    },
+    {
       "id": "ip-basics",
       "title": "IPアドレスとは(ネットワークの基礎)",
       "summary": "AWSに限らない、IPv4の形式、サブネットマスク/CIDRの考え方、プライベート/パブリックIPアドレス、IPv6の概要をまとめる。",

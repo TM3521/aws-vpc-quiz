@@ -29,6 +29,12 @@
       "name": "発展(任意)",
       "description": "Transit Gateway、大規模構成など",
       "file": "data/advanced.json"
+    },
+    {
+      "id": "workspaces",
+      "name": "WorkSpaces",
+      "description": "仮想デスクトップのVPC構成、プロトコル、ディレクトリサービスなど",
+      "file": "data/workspaces.json"
     }
   ]
 }

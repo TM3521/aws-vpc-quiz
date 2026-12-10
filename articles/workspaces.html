@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon WorkSpacesとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="workspaces">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>Amazon WorkSpacesとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        Amazon WorkSpacesは、クラウド上に仮想デスクトップ(WorkSpace)を用意できるマネージドサービス。
+        利用者は自分でハードウェアを調達・配備しなくても、Webブラウザや専用クライアントから複数のデバイスで自分の仮想デスクトップにアクセスできる。
+        デスクトップOSはWindowsのほか、Ubuntu、Rocky Linux、Red Hat Enterprise Linuxも選べる。
+      </p>
+
+      <h2>WorkSpaces PersonalとWorkSpaces Pools</h2>
+      <p>
+        WorkSpacesには2つの提供形態がある。
+      </p>
+      <ul>
+        <li><strong>WorkSpaces Personal</strong>: 1人の利用者に1台の仮想デスクトップを割り当てる「永続的」な仮想デスクトップ。使い続けるうちにカスタマイズした設定やデータがそのまま保持される。</li>
+        <li><strong>WorkSpaces Pools</strong>: 使い捨て(非永続的)のインフラ上で動作し、複数の利用者がプールされたデスクトップを共有・再利用する形態。</li>
+      </ul>
+
+      <h2>VPCとの関係</h2>
+      <p>
+        WorkSpacesを導入する際は、WorkSpaces用のディレクトリ(利用者管理の単位)を、VPC内の異なる2つのアベイラビリティーゾーン(AZ)にある
+        2つのサブネットに関連付ける必要がある。1つのサブネットだけでは構成できない点に注意が必要。
+      </p>
+      <p>
+        サブネットの構成パターンとしては、主に次の2つがある。
+      </p>
+      <ul>
+        <li>
+          <strong>プライベートサブネットに配置する方法</strong>: WorkSpaceをプライベートサブネットに置き、インターネットへの通信は
+          パブリックサブネットに配置したNATゲートウェイ経由で行う。WorkSpace自体にパブリックIPは付かない。
+        </li>
+        <li>
+          <strong>パブリックサブネットに配置する方法</strong>: WorkSpaceをパブリックサブネットに置き、ディレクトリの設定で
+          Elastic IPアドレスを自動または手動で割り当てることで、直接インターネットと通信できるようにする。
+        </li>
+      </ul>
+
+      <h2>通信プロトコル(PCoIP / DCV)</h2>
+      <p>
+        利用者の端末と仮想デスクトップの間の画面転送には、PCoIPまたはDCVのいずれかのプロトコルを使う。
+        1つのディレクトリの中で、PCoIPを使うWorkSpacesとDCVを使うWorkSpacesを混在させることもできる。
+      </p>
+      <ul>
+        <li><strong>PCoIP</strong>: iPad、Androidクライアント、Linuxクライアント、Teradici製のゼロクライアント端末での利用に推奨される。</li>
+        <li><strong>DCV</strong>: スマートカード認証、Webカメラの利用、GPUバンドル、ネステッド仮想化が必要な場合に推奨される。</li>
+      </ul>
+
+      <h2>ディレクトリサービス(利用者管理)</h2>
+      <p>
+        WorkSpacesの利用者を管理するには、ディレクトリサービスが必要になる。
+        AWS側でマネージドなMicrosoft Active Directoryを新規に作成する方法と、既存のオンプレミスのActive Directoryと接続する方法がある。
+        また、Windows 10/11のWorkSpaces Personalでは、Microsoft Entra IDに参加させる構成も案内されている。
+      </p>
+
+      <h2>課金</h2>
+      <p>
+        WorkSpacesの課金は、月額(常時起動を想定したプラン)または時間単位のいずれかを選べる。
+        使用頻度や利用パターンに応じて選択する。
+      </p>
+
+      <h2>まとめ</h2>
+      <p>
+        WorkSpacesのポイントは、「仮想デスクトップをクラウド上に用意するマネージドサービスで、PersonalとPoolsの2形態がある」
+        「WorkSpaces用ディレクトリは異なる2つのAZの2つのサブネットが必要」「インターネット接続はプライベートサブネット+NATゲートウェイか、
+        パブリックサブネット+Elastic IPのいずれかで行う」の3点である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html" target="_blank" rel="noopener">What is Amazon WorkSpaces? - Amazon WorkSpaces Administration Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-vpc.html" target="_blank" rel="noopener">Configure a VPC for WorkSpaces Personal - Amazon WorkSpaces Administration Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-networking.html" target="_blank" rel="noopener">Networking protocols and access for WorkSpaces Personal - Amazon WorkSpaces Administration Guide</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>
