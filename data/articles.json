@@ -33,6 +33,14 @@
       "category": "aws"
     },
     {
+      "id": "internet-gateway",
+      "title": "インターネットゲートウェイとは",
+      "summary": "ルートテーブルのターゲットとIPv4 NATという2つの役割、パブリックサブネットの条件、VPCへの関連付けをまとめる。",
+      "file": "articles/internet-gateway.html",
+      "keywords": ["インターネットゲートウェイ"],
+      "category": "aws"
+    },
+    {
       "id": "nat-gateway",
       "title": "NATゲートウェイとは",
       "summary": "NATゲートウェイの役割、ルートテーブルの設定例、AZごとの配置、NATインスタンスとの違いをまとめる。",

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インターネットゲートウェイとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="internet-gateway">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>インターネットゲートウェイとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        インターネットゲートウェイは、VPCとインターネットの間の通信を可能にするVPCのコンポーネント。
+        水平スケールされ、冗長化された高可用性のコンポーネントとして提供されるため、帯域幅の制約や単一障害点にはならない。
+        利用料金自体は無料だが、インターネットゲートウェイを経由する通信にはデータ転送料金がかかる。
+      </p>
+
+      <h2>2つの役割</h2>
+      <p>
+        インターネットゲートウェイには、大きく2つの役割がある。
+      </p>
+      <ul>
+        <li>
+          <strong>ルートテーブルのターゲットになる</strong>: インターネット宛ての通信(<code>0.0.0.0/0</code>や<code>::/0</code>)を
+          ルートテーブルからこのゲートウェイへ向けることで、VPCの外(インターネット)への経路を用意する。
+        </li>
+        <li>
+          <strong>IPv4通信のNAT(アドレス変換)を行う</strong>: パブリックIPv4アドレスを持つインスタンスについて、
+          プライベートIPv4アドレスとパブリックIPv4アドレスの間の1対1のNATをインターネットゲートウェイ側で行う。
+        </li>
+      </ul>
+
+      <h2>パブリックサブネットの条件</h2>
+      <p>
+        あるサブネットが「パブリックサブネット」と呼ばれるためには、次の2つの条件を両方満たす必要がある。
+      </p>
+      <ul>
+        <li>サブネットのルートテーブルに、インターネットゲートウェイ宛ての経路(<code>0.0.0.0/0</code>など)が設定されていること</li>
+        <li>そのサブネット内のインスタンスに、パブリックIPv4アドレスまたはElastic IPアドレスが割り当てられていること</li>
+      </ul>
+      <p>
+        ルートテーブルの設定だけでは不十分で、インスタンス側にパブリックIP(またはElastic IP)がなければ、
+        インターネットゲートウェイ経由でインターネットと通信することはできない。
+      </p>
+
+      <h2>VPCへの関連付け</h2>
+      <p>
+        インターネットゲートウェイを使うには、VPCに関連付け(アタッチ)た上で、ルーティングを設定する必要がある。
+        デフォルトVPCには、作成時から自動的にインターネットゲートウェイが関連付けられ、<code>0.0.0.0/0</code>の経路も設定済みだが、
+        デフォルト以外のVPCには、どちらも自分で設定する必要がある。
+      </p>
+
+      <h2>IPv6について</h2>
+      <p>
+        インターネットゲートウェイはIPv4とIPv6の両方の通信に対応している。
+        IPv6で通信するには、VPCとサブネットの両方にIPv6 CIDRブロックが関連付けられていて、
+        インスタンスにもそのサブネットの範囲からIPv6アドレスが割り当てられている必要がある。
+      </p>
+
+      <h2>まとめ</h2>
+      <p>
+        インターネットゲートウェイのポイントは、「ルートテーブルのターゲットとIPv4のNATという2つの役割を持つ」
+        「パブリックサブネットには経路設定とインスタンスへのパブリックIPの両方が必要」「VPCへの関連付け(アタッチ)とルーティング設定が別途必要」の3点である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html" target="_blank" rel="noopener">Enable internet access for a VPC using an internet gateway - Amazon Virtual Private Cloud</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>
