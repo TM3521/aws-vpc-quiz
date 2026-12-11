@@ -17,6 +17,14 @@
       "category": "aws"
     },
     {
+      "id": "lambda-overview",
+      "title": "AWS Lambdaとは",
+      "summary": "サーバーレスの仕組み、トリガー、スケーリング、実行時間の上限、VPC内リソースへの接続方法をまとめる。",
+      "file": "articles/lambda-overview.html",
+      "keywords": ["Lambda"],
+      "category": "aws"
+    },
+    {
       "id": "subnet",
       "title": "サブネットとは",
       "summary": "サブネットとAZの関係、CIDRブロックの決め方、パブリック/プライベートの違い、予約済みIPアドレスをまとめる。",

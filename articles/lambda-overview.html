@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Lambdaとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="lambda-overview">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>AWS Lambdaとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        AWS Lambdaは、サーバーを自分でプロビジョニング・管理することなくコードを実行できる、サーバーレスのコンピューティングサービスである。
+        イベント(APIからの呼び出し、他のAWSサービスからの通知など)に応じてコード(関数)を実行する仕組みで、
+        利用者はハンドラー関数を書くだけでよく、サーバーの台数や性能を自分で管理する必要がない。
+      </p>
+
+      <h2>基本的な仕組み</h2>
+      <ul>
+        <li><strong>関数(Function)</strong>: 実行したい処理をまとめたハンドラー関数。Lambdaの基本単位。</li>
+        <li><strong>トリガー/イベントソース</strong>: 関数の実行を引き起こすきっかけ。API Gateway、Amazon S3、Amazon SQS、EventBridgeなど200以上のAWSサービスと連携できる。</li>
+        <li><strong>実行環境</strong>: Lambdaはリクエストに応じて実行環境を自動的に作成・破棄する。既定では、1つの実行環境は同時に1つのリクエストしか処理しない。</li>
+      </ul>
+
+      <h2>スケーリング</h2>
+      <p>
+        Lambdaは、トラフィックの増減に応じて自動的にスケールする。利用者が事前にキャパシティを見積もって確保する必要はなく、
+        需要に合わせて水平方向にスケーリングされる。
+      </p>
+
+      <h2>実行時間の上限と用途</h2>
+      <p>
+        1回の呼び出しあたり最大30分まで実行できる。API、データ処理、自動化といった用途で使われることが多い。
+      </p>
+
+      <h2>課金</h2>
+      <p>
+        Lambdaは事前のコミットメントが不要な従量課金制で、実際に使用したリソースの分だけ料金が発生する
+        (リクエスト数と、実行時間に応じたGB秒の組み合わせで課金される)。
+      </p>
+
+      <h2>VPCとの関係</h2>
+      <p>
+        Lambda関数は、既定ではインターネットにアクセスできるLambda管理のVPC上で実行される。
+        一方、VPC内のプライベートな リソース(例: 公開されていないRDSデータベースなど)にアクセスしたい場合は、
+        関数をそのリソースが存在するVPCのプライベートサブネットに接続(アタッチ)するよう設定する。
+      </p>
+      <p>
+        この接続のために、Lambdaは「Hyperplane ENI(Elastic Network Interface)」と呼ばれるネットワークインターフェイスを
+        自動的に作成・管理する。設定の際には、サブネットとセキュリティグループを指定する必要があり、
+        高可用性のために少なくとも2つの異なるAZのサブネットを使うことが推奨されている。
+      </p>
+      <p>
+        注意点として、関数をVPCに接続すると、その関数はVPC内のリソースにしかアクセスできなくなる。
+        インターネットへのアクセスも必要な場合は、VPC側にインターネットへの経路(プライベートサブネットであればNATゲートウェイ経由など)を
+        別途設定する必要がある。パブリックサブネットに接続しただけではインターネットアクセスは得られない点にも注意が必要である。
+      </p>
+
+      <h2>まとめ</h2>
+      <p>
+        Lambdaのポイントは、「サーバー管理なしでイベント駆動のコードを実行できる」「トラフィックに応じて自動でスケールする」
+        「VPC内のプライベートなリソースにアクセスする場合はサブネット・セキュリティグループを指定して接続し、
+        インターネットアクセスも必要なら別途NATゲートウェイなどの経路を用意する必要がある」の3点である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html" target="_blank" rel="noopener">What is AWS Lambda? - AWS Lambda Developer Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html" target="_blank" rel="noopener">Configuring a Lambda function to access resources in a VPC - AWS Lambda Developer Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-internet.html" target="_blank" rel="noopener">Internet and service access for VPC-connected Lambda functions - AWS Lambda Developer Guide</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>

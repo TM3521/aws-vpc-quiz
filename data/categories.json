@@ -31,6 +31,12 @@
       "file": "data/advanced.json"
     },
     {
+      "id": "lambda",
+      "name": "Lambda",
+      "description": "サーバーレスの仕組み、トリガー、スケーリング、VPC内リソースへの接続など",
+      "file": "data/lambda.json"
+    },
+    {
       "id": "ec2",
       "name": "EC2",
       "description": "インスタンスの基本用語、ライフサイクル、料金モデル、VPCとの関係など",
