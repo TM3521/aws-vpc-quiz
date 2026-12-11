@@ -31,6 +31,12 @@
       "file": "data/advanced.json"
     },
     {
+      "id": "ec2",
+      "name": "EC2",
+      "description": "インスタンスの基本用語、ライフサイクル、料金モデル、VPCとの関係など",
+      "file": "data/ec2.json"
+    },
+    {
       "id": "workspaces",
       "name": "WorkSpaces",
       "description": "仮想デスクトップのVPC構成、プロトコル、ディレクトリサービスなど",
