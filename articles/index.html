@@ -22,6 +22,10 @@
     <h2 class="article-section-heading">ネットワークの基礎知識(AWS以外)</h2>
     <div id="article-list-general" class="category-list"></div>
 
+    <h2 class="article-section-heading">たとえ話ゾーン</h2>
+    <p class="intro">身近なものに見立てて、用語同士の違いをイメージでつかむためのページです。</p>
+    <div id="article-list-analogy" class="category-list"></div>
+
     <a href="../index.html" class="btn btn-secondary btn-wide">トップページへ戻る</a>
     <a href="../feedback.html" class="feedback-link">ご意見・改修要望はこちら</a>
   </main>
@@ -32,6 +36,7 @@
     .then((data) => {
       const listAws = document.getElementById("article-list-aws");
       const listGeneral = document.getElementById("article-list-general");
+      const listAnalogy = document.getElementById("article-list-analogy");
       data.articles.forEach((a) => {
         const link = document.createElement("a");
         link.className = "category-card";
@@ -40,7 +45,9 @@
           <div class="cat-name">${a.title}</div>
           <div class="cat-desc">${a.summary}</div>
         `;
-        const target = a.category === "general" ? listGeneral : listAws;
+        const target = a.category === "general" ? listGeneral
+          : a.category === "analogy" ? listAnalogy
+          : listAws;
         target.appendChild(link);
       });
     });

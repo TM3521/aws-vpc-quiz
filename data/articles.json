@@ -30,7 +30,7 @@
       "summary": "Client VPN、Site-to-Site VPN、Direct Connect、Transit Gateway、VPCエンドポイントなどの違いを「本社ビル」のたとえ話で整理する。",
       "file": "articles/vpn-analogy.html",
       "keywords": ["Client VPN", "Site-to-Site VPN", "Direct Connect", "Transit Gateway", "VPCエンドポイント", "AWS PrivateLink", "仮想プライベートゲートウェイ", "カスタマーゲートウェイ"],
-      "category": "aws"
+      "category": "analogy"
     },
     {
       "id": "subnet",
