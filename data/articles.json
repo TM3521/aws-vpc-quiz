@@ -25,6 +25,14 @@
       "category": "aws"
     },
     {
+      "id": "security-group",
+      "title": "セキュリティグループとは",
+      "summary": "ステートフルな動作、ルールの構成要素、許可ルールのみという制約、デフォルトの動作、複数セキュリティグループの合算をまとめる。",
+      "file": "articles/security-group.html",
+      "keywords": ["セキュリティグループ"],
+      "category": "aws"
+    },
+    {
       "id": "vpn-analogy",
       "title": "VPN関連用語をたとえ話で理解する",
       "summary": "Client VPN、Site-to-Site VPN、Direct Connect、Transit Gateway、VPCエンドポイントなどの違いを「本社ビル」のたとえ話で整理する。",

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>セキュリティグループとは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="security-group">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>セキュリティグループとは</h1>
+
+      <h2>概要</h2>
+      <p>
+        セキュリティグループは、関連付けられたリソース(EC2インスタンスのネットワークインターフェイスなど)に対して、
+        許可する通信を制御する「仮想ファイアウォール」である。ネットワークインターフェイス単位で適用され、
+        明示的に許可したトラフィックだけがそのリソースに到達・発信できる。
+      </p>
+
+      <h2>ステートフルな動作</h2>
+      <p>
+        セキュリティグループの大きな特徴は「ステートフル」であること。インバウンドで許可した通信への戻りの応答は、
+        アウトバウンドのルールに関わらず自動的に許可される。同様に、インスタンスから送信した通信(アウトバウンドで許可されたもの)への応答も、
+        インバウンドのルールに関わらず自動的に許可される。つまり、行きの通信さえ許可しておけば、戻りの通信を別途許可する必要がない。
+      </p>
+
+      <h2>ルールの構成要素</h2>
+      <p>セキュリティグループのルールには、次のような項目を指定する。</p>
+      <ul>
+        <li><strong>プロトコル</strong>(TCP/UDP/ICMPなど)、<strong>ポート範囲</strong>(ICMPの場合はタイプ・コード)</li>
+        <li><strong>送信元(インバウンド)/宛先(アウトバウンド)</strong>: 単一のIPアドレス、IPv4/IPv6のCIDR範囲、プレフィックスリスト、または<strong>他のセキュリティグループのID</strong>を指定できる</li>
+        <li>任意で、ルールの説明(最大255文字)</li>
+      </ul>
+      <p>
+        送信元・宛先に他のセキュリティグループを指定できる点は重要で、「このセキュリティグループが付いたインスタンスからの通信のみ許可する」
+        という設計ができる(同じVPC内、ピアリング先VPC、Transit Gateway接続先VPCなど一定の条件下で利用可能)。
+        これにより、インスタンスのIPアドレスが変わっても設定を変更せずに済む。
+      </p>
+
+      <h2>許可ルールのみ・暗黙の拒否</h2>
+      <p>
+        セキュリティグループで指定できるのは「許可」ルールのみであり、「拒否」ルールは作成できない。
+        明示的に許可していないトラフィックは、セキュリティグループによって暗黙的に拒否される。
+      </p>
+
+      <h2>デフォルトの動作</h2>
+      <ul>
+        <li><strong>新しく作成したカスタムのセキュリティグループ</strong>: インバウンドルールは何もない状態(実質すべて拒否)。アウトバウンドはすべての通信を許可するルールが1つ用意されており、これは削除・変更できる</li>
+        <li><strong>VPCに自動で付属する「デフォルトセキュリティグループ」</strong>: インバウンドは自分自身(同じセキュリティグループに属するリソース同士)からの全プロトコル・全ポートを許可、アウトバウンドは0.0.0.0/0への全プロトコル・全ポートを許可(VPCにIPv6 CIDRがある場合は::/0のルールも追加される)。このデフォルトセキュリティグループ自体を削除することはできないが、ルールの変更は可能</li>
+      </ul>
+
+      <h2>複数セキュリティグループの合算</h2>
+      <p>
+        1つのネットワークインターフェイスには複数のセキュリティグループを関連付けることができ、デフォルトでは最大5個(上限緩和で最大16個まで)。
+        その場合、すべてのセキュリティグループのルールが合算(OR条件)されて適用される。
+        また、1つのセキュリティグループに設定できるルール数にもデフォルトで上限(インバウンド・アウトバウンドそれぞれ、IPv4/IPv6それぞれで60個など)があり、
+        必要に応じて上限緩和を申請できる。
+      </p>
+
+      <h2>変更の即時反映</h2>
+      <p>
+        セキュリティグループのルールを追加・変更・削除すると、そのセキュリティグループが関連付けられているすべてのリソースに自動的に反映される。
+        インスタンスを再起動する必要はない。
+      </p>
+
+      <h2>ネットワークACL(NACL)との違い</h2>
+      <p>
+        セキュリティグループはネットワークインターフェイス単位で適用されるステートフルなファイアウォールであるのに対し、
+        ネットワークACLはサブネット単位で適用されるステートレスなフィルタである。両者は役割が異なり、組み合わせて多層的に通信を制御するのが一般的である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html" target="_blank" rel="noopener">Control traffic to your AWS resources using security groups - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html" target="_blank" rel="noopener">Security group rules - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/default-security-group.html" target="_blank" rel="noopener">Default security groups - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html" target="_blank" rel="noopener">Quotas for your VPC - Amazon VPC</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>
