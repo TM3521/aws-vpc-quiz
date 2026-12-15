@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ネットワークACL(NACL)とは | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="nacl">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>ネットワークACL(NACL)とは</h1>
+
+      <h2>概要</h2>
+      <p>
+        ネットワークACL(Network ACL)は、サブネット単位でインバウンド・アウトバウンドの通信を許可/拒否できる、
+        VPCの追加の防御レイヤーである。VPC内の各サブネットは必ずいずれか1つのネットワークACLに関連付けられ、
+        明示的に関連付けを設定していないサブネットは、自動的にそのVPCの「デフォルトネットワークACL」に関連付けられる。
+        1つのネットワークACLを複数のサブネットに関連付けることはできるが、1つのサブネットを同時に複数のネットワークACLに
+        関連付けることはできない(新しいACLを関連付けると、それまでの関連付けは置き換えられる)。
+      </p>
+
+      <h2>ステートレスな動作</h2>
+      <p>
+        ネットワークACLの大きな特徴は「ステートレス」であること。セキュリティグループと異なり、送受信した通信の状態を保持しないため、
+        インバウンドで許可した通信への戻りの応答であっても、アウトバウンド側で別途明示的に許可しなければ通過できない(逆方向も同様)。
+        そのため、ルールを追加する際は往路だけでなく復路(戻りの通信)の許可ルールも意識して設定する必要がある
+        (例えば、クライアントからの接続を受けるサーバー側では、OSごとに異なる動的なポート範囲=エフェメラルポートへの応答を
+        アウトバウンドで許可しておく必要がある)。
+      </p>
+
+      <h2>ルールの構成要素と評価順序</h2>
+      <p>ネットワークACLのルールには、次のような項目を指定する。</p>
+      <ul>
+        <li><strong>ルール番号</strong>(1〜32766の範囲で任意に指定)</li>
+        <li><strong>プロトコル</strong>・<strong>ポート範囲</strong>(ICMPの場合はタイプ・コード)</li>
+        <li><strong>送信元(インバウンド)/宛先(アウトバウンド)</strong>のCIDR範囲</li>
+        <li><strong>許可(ALLOW)または拒否(DENY)</strong>の指定</li>
+      </ul>
+      <p>
+        ルールは番号の小さいものから順に評価され、通信に最初に一致したルールが適用されると、それ以降の番号のルールは評価されない。
+        そのため、番号は10や100刻みなど間隔を空けて付番し、後から間に新しいルールを挿入できるようにしておくのが一般的である。
+        また、IPv4とIPv6の通信は別々に評価される。
+      </p>
+
+      <h2>「*」ルールについて</h2>
+      <p>
+        すべてのネットワークACLには、ルール番号が「*」(アスタリスク)となる特別なルールが、インバウンド・アウトバウンドそれぞれに
+        自動的に存在する。これは「他のどの番号付きルールにも一致しなかった通信は拒否する」という最終的な受け皿のルールであり、
+        ユーザーが削除することはできない(カスタムACLの例では、この「*」ルールが「変更不可」として扱われる)。
+      </p>
+
+      <h2>デフォルトの動作</h2>
+      <ul>
+        <li>
+          <strong>VPCに自動で付属する「デフォルトネットワークACL」</strong>: インバウンド・アウトバウンドともに、
+          すべてのIPv4/IPv6トラフィックを許可するルール(番号100・101など)があらかじめ用意されており、すべての通信が許可された状態になっている。
+          このデフォルトACLは、番号付きの許可ルールを削除したり新しいルールを追加したりして変更することもできる。
+        </li>
+        <li>
+          <strong>新しく作成したカスタムのネットワークACL</strong>: 「*」ルールによる拒否のみが存在し、ユーザーが明示的に許可ルールを
+          追加するまでは、実質的にすべての通信が拒否される(セキュリティグループと同様、許可ルールを積み上げていく設計になる)。
+        </li>
+      </ul>
+
+      <h2>割り当てられる上限(デフォルト値)</h2>
+      <p>
+        1つのネットワークACLに設定できるルール数は、インバウンド・アウトバウンドそれぞれデフォルトで20個(上限緩和で合計80個=各40個まで拡張可能、
+        ただしルール数が多いほどネットワーク性能に影響する可能性がある)。また、1つのVPCに作成できるネットワークACLの数もデフォルトで200個である
+        (いずれも上限緩和の申請が可能)。
+      </p>
+
+      <h2>ネットワークACLが遮断できない通信</h2>
+      <p>
+        ネットワークACLは、Route 53 Resolverへの DNS 問い合わせや、EC2インスタンスメタデータサービス(IMDS)への通信など、
+        一部のAWSの基盤的なサービスへの通信をブロックすることはできない。
+      </p>
+
+      <h2>セキュリティグループとの違い</h2>
+      <p>
+        ネットワークACLはサブネット単位で適用されるステートレスなフィルタであるのに対し、<a href="security-group.html">セキュリティグループ</a>は
+        ネットワークインターフェイス単位で適用されるステートフルなファイアウォールである。また、ネットワークACLは許可・拒否の両方のルールを
+        作成できるが、セキュリティグループは許可ルールしか作成できない。両者は役割が異なるため、組み合わせて多層的に通信を制御するのが一般的である。
+      </p>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" target="_blank" rel="noopener">Control traffic to subnets using network ACLs - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/default-network-acl.html" target="_blank" rel="noopener">Default network ACLs - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html" target="_blank" rel="noopener">Custom network ACLs - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html" target="_blank" rel="noopener">Network ACL rules - Amazon VPC</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html" target="_blank" rel="noopener">Quotas for your VPC - Amazon VPC</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>

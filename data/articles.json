@@ -33,6 +33,14 @@
       "category": "aws"
     },
     {
+      "id": "nacl",
+      "title": "ネットワークACL(NACL)とは",
+      "summary": "サブネット単位のステートレスなフィルタとしての仕組み、ルールの評価順序、「*」ルール、デフォルトの動作、セキュリティグループとの違いをまとめる。",
+      "file": "articles/nacl.html",
+      "keywords": ["ネットワークACL", "NACL"],
+      "category": "aws"
+    },
+    {
       "id": "vpn-analogy",
       "title": "VPN関連用語をたとえ話で理解する",
       "summary": "Client VPN、Site-to-Site VPN、Direct Connect、Transit Gateway、VPCエンドポイントなどの違いを「本社ビル」のたとえ話で整理する。",
