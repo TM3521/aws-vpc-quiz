@@ -25,6 +25,14 @@
       "category": "aws"
     },
     {
+      "id": "vpn-analogy",
+      "title": "VPN関連用語をたとえ話で理解する",
+      "summary": "Client VPN、Site-to-Site VPN、Direct Connect、Transit Gateway、VPCエンドポイントなどの違いを「本社ビル」のたとえ話で整理する。",
+      "file": "articles/vpn-analogy.html",
+      "keywords": ["Client VPN", "Site-to-Site VPN", "Direct Connect", "Transit Gateway", "VPCエンドポイント", "AWS PrivateLink", "仮想プライベートゲートウェイ", "カスタマーゲートウェイ"],
+      "category": "aws"
+    },
+    {
       "id": "subnet",
       "title": "サブネットとは",
       "summary": "サブネットとAZの関係、CIDRブロックの決め方、パブリック/プライベートの違い、予約済みIPアドレスをまとめる。",

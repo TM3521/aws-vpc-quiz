@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN関連用語をたとえ話で理解する | AWS VPCクイズ</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="articles.css">
+</head>
+<body data-article-id="vpn-analogy">
+<div id="app">
+  <header class="app-header">
+    <h1>読み物</h1>
+  </header>
+
+  <main class="view">
+    <a href="index.html" class="back-link">← 読み物一覧へ戻る</a>
+
+    <div class="article-body">
+      <h1>VPN関連用語をたとえ話で理解する</h1>
+
+      <p>
+        「接続・VPN」カテゴリに出てくる用語(Client VPN、Site-to-Site VPN、Direct Connect、仮想プライベートゲートウェイ、
+        カスタマーゲートウェイ、Transit Gateway、VPCエンドポイント、AWS PrivateLink)は、それぞれ別物に見えて混同しやすい。
+        ここでは「会社の本社ビル」をAWSのVPCに見立てたたとえ話で、それぞれの役割の違いをイメージで整理する。
+        正確な定義は各用語が初出のクイズ解説や公式ドキュメントで確認し、このページはあくまで理解の補助として読んでほしい。
+      </p>
+
+      <h2>舞台設定:本社ビル(VPC)と支店・在宅勤務者</h2>
+      <p>
+        AWSのVPCを「周囲をフェンスで囲まれた会社の本社ビル」だとイメージする。
+        この本社ビルに、(1)在宅勤務中の社員が個人のPCから、(2)支店や自宅のネットワークが丸ごと、(3)別会社のオフィスビル(他のVPCやAWSサービス)が、
+        それぞれ安全にアクセスしたい、という3つの状況を考える。それぞれに適した「接続方法」が違う。
+      </p>
+
+      <h2>Client VPN ― 社員1人ずつが使う「社員証ゲート」</h2>
+      <p>
+        在宅勤務の社員が、自分のノートPCから本社ビルの中に入りたい場合に使うのが<strong>Client VPN</strong>である。
+        これは、ビルの入り口に設置された「社員証ゲート(Client VPNエンドポイント)」のようなもの。
+        社員は各自のPCに専用アプリ(OpenVPNベースのクライアント)を入れ、社員証(証明書やActive Directoryなどによる認証)を使って
+        1人ずつゲートを通過する。あくまで「個人」が「自分の端末」で入館する仕組みであり、支店ビルそのものを接続するわけではない。
+      </p>
+
+      <h2>Site-to-Site VPN ― 2つの建物をつなぐ「秘密の地下トンネル」</h2>
+      <p>
+        一方、支店のオフィスネットワークを丸ごと本社ビルにつなぎたい場合に使うのが<strong>Site-to-Site VPN</strong>である。
+        これは、公道(インターネット)の下に掘った「秘密の地下トンネル」で2つの建物をつなぐイメージに近い。
+        公道自体は誰でも通れるが、トンネルの中は暗号化されており、外からは中身が見えない(IPsecによる暗号化)。
+        このトンネルの支店側の出入口が<strong>カスタマーゲートウェイ</strong>(支店側の門番・設備の情報)、
+        本社ビル側の出入口が<strong>仮想プライベートゲートウェイ</strong>(本社側の門番)にあたる。
+        また、このトンネルは通常2本同時に掘られており、片方が通行止めになってももう1本で行き来できるようになっている(冗長化)。
+      </p>
+
+      <h2>Direct Connect ― 2つの建物を結ぶ「専用の渡り廊下」</h2>
+      <p>
+        Site-to-Site VPNが公道の下のトンネルだとすると、<strong>Direct Connect</strong>は公道を一切使わない
+        「自社専用の渡り廊下(光ファイバー回線)」を支店と本社の間に直接架けるイメージである。
+        公道(インターネット)の混雑に左右されないため、安定した通行量(帯域)と到着時間(低遅延)が期待できる。
+        渡り廊下には、本社ビル内(VPC)へ行く専用通路、AWSの公共施設(AWSの公開サービス)へ行く通路、
+        Transit Gateway経由で他のビル群へ行く通路など、行き先ごとに通路(仮想インターフェイス)を使い分けられる。
+      </p>
+
+      <h2>Transit Gateway ― 複数の建物をまとめる「中央乗換ターミナル」</h2>
+      <p>
+        支店や他のVPCが増えてくると、ビル同士を1対1でトンネルや渡り廊下をつなぎ続けるのは管理が煩雑になる。
+        そこで登場するのが<strong>Transit Gateway</strong>、いわば「中央乗換ターミナル」である。
+        各ビル(VPC)やトンネル(VPN接続)、渡り廊下(Direct Connect)をすべてこのターミナルに接続しておけば、
+        ターミナルを介してどのビル同士も行き来できるようになる。ビルを1つ増やすたびに他の全ビルと個別に通路を作る必要がなくなる。
+      </p>
+
+      <h2>VPCエンドポイント・AWS PrivateLink ― 「敷地内直通の専用ドア」</h2>
+      <p>
+        最後に、本社ビルの中からAWSの各種サービス(S3やDynamoDBなど)や、他社ビル(他のVPCやサービス)の窓口に用がある場合を考える。
+        通常であれば一度ビルの外(インターネット)に出てから目的地に向かう必要があるが、
+        <strong>VPCエンドポイント</strong>を使うと、ビルの中から外の道路に出ることなく、目的の窓口に直通する「専用ドア」を設置できる。
+        トラフィックはAWSネットワークの中だけで完結し、公道(インターネット)を経由しない。
+        この専用ドアの仕組み全体を支える技術が<strong>AWS PrivateLink</strong>であり、S3・DynamoDB向けの「ゲートウェイ型」の専用ドアは
+        このPrivateLinkの仕組みを使わない特別な通路として用意されている。
+      </p>
+
+      <h2>まとめ</h2>
+      <ul>
+        <li>Client VPN: 社員<strong>個人</strong>がPCからビルに入館する「社員証ゲート」</li>
+        <li>Site-to-Site VPN: 支店<strong>ネットワーク全体</strong>を公道の下のトンネルでつなぐ(出入口=カスタマーゲートウェイ/仮想プライベートゲートウェイ)</li>
+        <li>Direct Connect: 公道を使わない自社専用の「渡り廊下」</li>
+        <li>Transit Gateway: 複数ビルの接続をまとめる「中央乗換ターミナル」</li>
+        <li>VPCエンドポイント/PrivateLink: ビルの外に出ずに目的地に直通する「専用ドア」</li>
+      </ul>
+    </div>
+
+    <div class="article-references">
+      <h2>参考(公式ドキュメント)</h2>
+      <ul>
+        <li><a href="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html" target="_blank" rel="noopener">What is AWS Client VPN? - AWS Client VPN Administrator Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html" target="_blank" rel="noopener">What is AWS Site-to-Site VPN? - AWS Site-to-Site VPN</a></li>
+        <li><a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html" target="_blank" rel="noopener">What is AWS Direct Connect? - AWS Direct Connect User Guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html" target="_blank" rel="noopener">What is a transit gateway? - Amazon VPC Transit Gateways</a></li>
+        <li><a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html" target="_blank" rel="noopener">VPC endpoints - AWS PrivateLink</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:16px;">
+      <a href="index.html" class="btn btn-secondary btn-wide">読み物一覧へ戻る</a>
+    </p>
+  </main>
+</div>
+<script src="../link-utils.js"></script>
+<script src="articles.js"></script>
+</body>
+</html>
